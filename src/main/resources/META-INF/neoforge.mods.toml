@@ -27,7 +27,7 @@ displayURL = "https://modrinth.com/mod/tb-atm-upgrades"
 [[dependencies.tbatmupg]]
 modId="travelersbackpack"
 type="required"
-versionRange="[10.1.23,)"
+versionRange="[10.1.33,)"
 ordering="NONE"
 side="BOTH"
 

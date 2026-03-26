@@ -133,7 +133,7 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    implementation files("libs/travelersbackpack-neoforge-1.21.1-10.1.23.jar")
+    implementation files("libs/travelersbackpack-neoforge-1.21.1-10.1.33.jar")
     implementation files("libs/allthemodium-2.9.3_mc_1.21.1.jar")
 }
 

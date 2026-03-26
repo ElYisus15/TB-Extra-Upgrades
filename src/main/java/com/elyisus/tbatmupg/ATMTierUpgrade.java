@@ -24,13 +24,13 @@ public class ATMTierUpgrade extends Item {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         switch(ATMtype) {
             case ALLTHEMODIUM_TIER_UPGRADE:
-                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", new Object[]{Tiers.NETHERITE.getName()}).withStyle(ChatFormatting.BLUE));
+                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", Tiers.NETHERITE.getLocalizedName()).withStyle(ChatFormatting.BLUE));
                 break;
             case VIBRANIUM_TIER_UPGRADE:
-                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", new Object[]{ATMTiers.ALLTHEMODIUM.getName()}).withStyle(ChatFormatting.BLUE));
+                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", ATMTiers.ALLTHEMODIUM.getLocalizedName()).withStyle(ChatFormatting.BLUE));
                 break;
             case UNOBTAINIUM_TIER_UPGRADE:
-                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", new Object[]{ATMTiers.VIBRANIUM.getName()}).withStyle(ChatFormatting.BLUE));
+                tooltipComponents.add(Component.translatable("item.travelersbackpack.tier_upgrade_tooltip", ATMTiers.VIBRANIUM.getLocalizedName()).withStyle(ChatFormatting.BLUE));
                 break;
         }
     }
