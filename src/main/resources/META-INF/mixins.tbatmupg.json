@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.elyisus.tbatmupg.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ATMCreativeTab",
+    "NeoForgeEventHandlerListUpgradeReplace",
+    "RecipeAssembleInterceptor",
+    "TiersNameOrdinal"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

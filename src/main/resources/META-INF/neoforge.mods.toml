@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="[2,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tbatmupg"
+version="1.1"
+displayName="Traveler's Backpack ATM Upgrades"
+description="Traveler's Backpack with the ATM Upgrades"
+authors="ElYisus15"
+displayURL = "https://modrinth.com/mod/tb-atm-upgrades"
+
+[[dependencies.tbatmupg]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tbatmupg]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tbatmupg]]
+modId="travelersbackpack"
+type="required"
+versionRange="[10.1.23,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tbatmupg]]
+modId="allthemodium"
+type="required"
+versionRange="[2.9.3,)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="META-INF/mixins.tbatmupg.json"

@@ -1,0 +1,17 @@
+{
+  "item.tbatmupg.allthemodium_tier_upgrade": "§eAllthemodium Tier Upgrade",
+  "item.tbatmupg.vibranium_tier_upgrade": "§aVibranium Tier Upgrade",
+  "item.tbatmupg.unobtainium_tier_upgrade": "§5Unobtainium Tier Upgrade",
+  "tier.travelersbackpack.allthemodium": "§eAllthemodium",
+  "tier.travelersbackpack.vibranium": "§aVibranium",
+  "tier.travelersbackpack.unobtainium": "§5Unobtainium",
+  "tbatmupg.configuration.server": "Server",
+  "tbatmupg.configuration.atmBackpackSettings": "ATM Backpack Settings",
+  "tbatmupg.configuration.allthemodiumTierBackpack": "Allthemodium Tier",
+  "tbatmupg.configuration.vibraniumTierBackpack": "Vibranium Tier",
+  "tbatmupg.configuration.unobtainiumTierBackpack": "Unobtainium Tier",
+  "tbatmupg.configuration.inventorySlotCount": "Inventory Slot Count",
+  "tbatmupg.configuration.upgradeSlotCount": "Upgrade Slot Count",
+  "tbatmupg.configuration.toolSlotCount": "Tool Slot Count",
+  "tbatmupg.configuration.tankCapacity": "Tank Capacity"
+}
