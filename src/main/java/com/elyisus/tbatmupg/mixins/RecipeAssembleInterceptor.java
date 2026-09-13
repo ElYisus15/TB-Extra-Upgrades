@@ -3,37 +3,26 @@ package com.elyisus.tbatmupg.mixins;
 import com.elyisus.tbatmupg.ATMModItems;
 import com.elyisus.tbatmupg.ATMTiers;
 import com.tiviacz.travelersbackpack.common.recipes.BackpackUpgradeRecipe;
-import com.tiviacz.travelersbackpack.components.RenderInfo;
+import com.tiviacz.travelersbackpack.component.RenderInfo;
 import com.tiviacz.travelersbackpack.init.ModDataComponents;
-import com.tiviacz.travelersbackpack.inventory.Tiers;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BackpackUpgradeRecipe.class)
 public class RecipeAssembleInterceptor {
-    @Shadow
-    @Final
-    private Ingredient addition;
-    final ItemStack result;
-    RecipeAssembleInterceptor(final ItemStack result) {
-        this.result = result;
-    }
-    @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;",
+    @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;)Lnet/minecraft/world/item/ItemStack;",
     at = @At("HEAD"), cancellable = true)
-    private void assembleSolver(SmithingRecipeInput input, HolderLookup.Provider provider, CallbackInfoReturnable<ItemStack> cir) {
-        ItemStack result = input.getItem(1).transmuteCopy(this.result.getItem(), this.result.getCount());
-        result.applyComponents(this.result.getComponentsPatch());
+    private void assembleSolver(SmithingRecipeInput input, CallbackInfoReturnable<ItemStack> cir) {
         ItemStack base = input.getItem(1);
         ItemStack addition = input.getItem(2);
+        ItemStack result = base.copy();
+        result.setCount(1);
+
         int tier = base.getOrDefault(ModDataComponents.TIER, 0);
 
         if (tier == 4 && addition.is(ATMModItems.ALLTHEMODIUM_TIER_UPGRADE)) {
@@ -46,6 +35,7 @@ public class RecipeAssembleInterceptor {
             cir.setReturnValue(result);
         }
     }
+
     public void ATMupgradeInventory(ItemStack stack, ATMTiers.Tier nextTier) {
         stack.set(ModDataComponents.TIER, nextTier.getOrdinal());
         stack.set(ModDataComponents.STORAGE_SLOTS, nextTier.getStorageSlots());

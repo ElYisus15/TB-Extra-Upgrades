@@ -8,13 +8,12 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import static com.elyisus.tbatmupg.tbatmupg.MODID;
 
-@EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = MODID)
 public class ModEventHandler {
     @SubscribeEvent
-    public static void onGatherData(GatherDataEvent e) {
+    public static void onGatherData(GatherDataEvent.Client e) {
         DataGenerator g = e.getGenerator();
         PackOutput o = g.getPackOutput();
-        boolean iS = e.includeServer();
-        g.addProvider(iS, new RecipeGenerator(o, e.getLookupProvider()));
+        g.addProvider(true, new RecipeGenerator.Runner(o, e.getLookupProvider()));
     }
 }

@@ -1,16 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "allthemodium:vibranium_ingot"
-  },
-  "base": {
-    "item": "tbatmupg:allthemodium_tier_upgrade"
-  },
+  "addition": "allthemodium:vibranium_ingot",
+  "base": "tbatmupg:allthemodium_tier_upgrade",
   "result": {
-    "count": 1,
     "id": "tbatmupg:vibranium_tier_upgrade"
   },
-  "template": {
-    "item": "allthemodium:vibranium_upgrade_smithing_template"
-  }
+  "template": "allthemodium:vibranium_upgrade_smithing_template"
 }

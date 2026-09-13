@@ -1,44 +1,55 @@
 package com.elyisus.tbatmupg;
 
-import com.thevortex.allthemodium.registry.ModRegistry;
+import net.allthemods.allthemodium.core.registry.ATMItems;
 import com.tiviacz.travelersbackpack.init.ModItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Ingredient;
+
 import java.util.concurrent.CompletableFuture;
 
-import static com.elyisus.tbatmupg.tbatmupg.MODID;
-
 public class RecipeGenerator extends RecipeProvider {
-    public RecipeGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries);
+    public RecipeGenerator(HolderLookup.Provider provider, RecipeOutput output) {
+        super(provider, output);
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput output) {
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ModRegistry.ATM_SMITHING.get()),
-                        Ingredient.of(ModItems.NETHERITE_TIER_UPGRADE), Ingredient.of(ModRegistry.ALLTHEMODIUM_INGOT.get()),
+    protected void buildRecipes() {
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ATMItems.ALLTHEMODIUM_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.NETHERITE_TIER_UPGRADE.get()), Ingredient.of(ATMItems.ALLTHEMODIUM_INGOT.get()),
                         RecipeCategory.MISC, ATMModItems.ALLTHEMODIUM_TIER_UPGRADE.get())
-                .unlocks(getHasName(ModRegistry.ALLTHEMODIUM_INGOT.get()), has(ModRegistry.ALLTHEMODIUM_INGOT.get()))
-                .save(output, id("allthemodium_tier_upgrade"));
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ModRegistry.VIB_SMITHING.get()),
-                        Ingredient.of(ATMModItems.ALLTHEMODIUM_TIER_UPGRADE), Ingredient.of(ModRegistry.VIBRANIUM_INGOT.get()),
+                .unlocks(getHasName(ATMItems.ALLTHEMODIUM_INGOT.get()), has(ATMItems.ALLTHEMODIUM_INGOT.get()))
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("tbatmupg", "allthemodium_tier_upgrade")));
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ATMItems.VIBRANIUM_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ATMModItems.ALLTHEMODIUM_TIER_UPGRADE), Ingredient.of(ATMItems.VIBRANIUM_INGOT.get()),
                         RecipeCategory.MISC, ATMModItems.VIBRANIUM_TIER_UPGRADE.get())
-                .unlocks(getHasName(ModRegistry.VIBRANIUM_INGOT.get()), has(ModRegistry.VIBRANIUM_INGOT.get()))
-                .save(output, id("vibranium_tier_upgrade"));
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ModRegistry.UNO_SMITHING.get()),
-                        Ingredient.of(ATMModItems.VIBRANIUM_TIER_UPGRADE), Ingredient.of(ModRegistry.UNOBTAINIUM_INGOT.get()),
+                .unlocks(getHasName(ATMItems.VIBRANIUM_INGOT.get()), has(ATMItems.VIBRANIUM_INGOT.get()))
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("tbatmupg", "vibranium_tier_upgrade")));
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(ATMItems.UNOBTAINIUM_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ATMModItems.VIBRANIUM_TIER_UPGRADE), Ingredient.of(ATMItems.UNOBTAINIUM_INGOT.get()),
                         RecipeCategory.MISC, ATMModItems.UNOBTAINIUM_TIER_UPGRADE.get())
-                .unlocks(getHasName(ModRegistry.UNOBTAINIUM_INGOT.get()), has(ModRegistry.UNOBTAINIUM_INGOT.get()))
-                .save(output, id("unobtainium_tier_upgrade"));
+                .unlocks(getHasName(ATMItems.UNOBTAINIUM_INGOT.get()), has(ATMItems.UNOBTAINIUM_INGOT.get()))
+                .save(output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("tbatmupg", "unobtainium_tier_upgrade")));
     }
 
-    public static ResourceLocation id(String name) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, name);
+    public static class Runner extends RecipeProvider.Runner {
+        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
+        }
+
+        protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
+            return new RecipeGenerator(provider, recipeOutput);
+        }
+
+        public String getName() {
+            return "TB ATM Upgrade Recipes";
+        }
     }
 }

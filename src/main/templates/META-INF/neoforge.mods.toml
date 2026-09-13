@@ -27,14 +27,14 @@ displayURL = "https://modrinth.com/mod/tb-atm-upgrades"
 [[dependencies.tbatmupg]]
 modId="travelersbackpack"
 type="required"
-versionRange="[10.1.33,)"
+versionRange="[11.2.1,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.tbatmupg]]
 modId="allthemodium"
 type="required"
-versionRange="[2.9.3,)"
+versionRange="[4.0.7,)"
 ordering="NONE"
 side="BOTH"
 

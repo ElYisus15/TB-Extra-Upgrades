@@ -25,7 +25,7 @@ public class tbatmupg {
     public tbatmupg(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modContainer.registerConfig(ModConfig.Type.SERVER, ATM_TB_Config.serverSpec);
-        if(FMLEnvironment.dist == Dist.CLIENT)
+        if(FMLEnvironment.getDist() == Dist.CLIENT)
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         ATMModItems.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);

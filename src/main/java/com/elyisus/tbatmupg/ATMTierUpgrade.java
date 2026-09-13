@@ -6,8 +6,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.List;
 
@@ -19,8 +17,6 @@ public class ATMTierUpgrade extends Item {
         this.ATMtype = ATMtype;
     }
 
-    @OnlyIn(Dist.CLIENT)
-    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         switch(ATMtype) {
             case ALLTHEMODIUM_TIER_UPGRADE:
